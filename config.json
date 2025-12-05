@@ -1,0 +1,16 @@
+{
+  "php": {
+    "path": "php\\php.exe",
+    "port": 8000,
+    "docroot": "php-app/public"
+  },
+  "app": {
+    "url": "http://127.0.0.1:8000"
+  },
+  "mssql": {
+    "host": "office-3",
+    "database": "NSOU_2023",
+    "username": "Pankaj",
+    "password": "Pankaj"
+  }
+}

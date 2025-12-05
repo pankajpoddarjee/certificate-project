@@ -1,0 +1,17 @@
+{
+  "php": {
+    "path": "php\\php.exe",
+    "port": 8000,
+    "docroot": "php-app/public"
+  },
+  "app": {
+    "url": "http://127.0.0.1:8000"
+  },
+  "mssql": {
+    "host": "103.38.50.225\\MSSQLSERVER",
+    "port": 62390,
+    "database": "bang_ca_sipl_2025_DEMO",
+    "username": "CAdemoTRIsipl2025",
+    "password": "TDmLquoinr7n44!@"
+  }
+}

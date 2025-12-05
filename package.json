@@ -1,0 +1,44 @@
+{
+  "name": "certificate-electron-desktop",
+  "version": "1.0.0",
+  "description": "Certificate Generator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win portable --config.asar=false",
+    "build-clean": "rd /s /q dist 2>nul && rd /s /q build 2>nul && npm run build",
+    "postbuild": "node fix-build.js"
+  },
+  "build": {
+    "appId": "com.certificate.app",
+    "productName": "CertificateApp",
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "!node_modules",
+      "!php-app/vendor",
+      "!php-app/composer.lock"
+    ],
+    "extraResources": [
+      "php/**",
+      "php-app/**",
+      "config.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico",
+      "artifactName": "CertificateApp.exe"
+    },
+    "asar": false,
+    "asarUnpack": "php/**"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.0"
+  }
+}

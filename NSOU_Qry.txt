@@ -1,0 +1,46 @@
+
+SELECT academicsessionyear, appyear, ('JULY ' +' '+ academicsessionyear) as [Session], 
+(academicsessionyear +' - ' +convert(varchar,(cast(academicsessionyear as int)+1) )) as [AcademicYear],
+ regno as EnrolementNo, sm.applicationno as ApplicationNo, ltrim(rtrim(UPPER(name))) as Name,
+  ltrim(rtrim(UPPER(guardianname))) as GuardianName, ltrim(rtrim(UPPER(sex))) as Gender, 
+  ltrim(rtrim(UPPER(category))) as Category, mobileno, isnull(ABCID,'') as ABCID,  
+   ltrim(rtrim(UPPER(permanentaddress)))+ ', PIN : '+permanentAddressPinNo as Address,
+centrecode as CenterCode, centrename as CenterName, 
+enrolmentsubtype,
+convert(varchar,(cast(academicsessionyear as int)+coursevalidityYr) )+'-'+convert(varchar,(cast(academicsessionyear as int)+coursevalidityYr+1)) as coursevalidityYr,
+ 
+(ltrim(rtrim(UPPER(electivesubject)))+' ['+subcode+']') as ElectiveSubject, 
+(case ltrim(rtrim(UPPER(AOCSubID))) 
+ when 'AOC1' then 'AOC-1' 
+ when 'AOC2' then 'AOC-2'  
+ when 'AOC3' then 'AOC-3' 
+ else ltrim(rtrim(UPPER(AOCSubID)))
+end+ ' ['+ ltrim(rtrim(UPPER(AOCSub)))+']') as AOCSubject,
+(isnull(sub1.SubsidiarySubjectCode,'') +' ['+ ltrim(rtrim(UPPER(isnull(sub1.SubsidiarySubjectName,''))))+']') as SubsidiarySubject, 
+
+ISNULL(cd1.GEPaper,'') as Sem1GEpaper , ISNULL(cd1.AECC1,'') as Sem1AECC1, ISNULL(cd2.GEPaper,'') as Sem2GEpaper, ISNULL(cd2.AECC2,'')  as Sem2AECC2, 
+ISNULL(cd3.GEPaper,'') as Sem3GEpaper,ISNULL(cd3.SEC1,'') as Sem3SEC1, ISNULL(cd4.GEPaper,'') as Sem4GEpaper, ISNULL(cd4.SEC2,'') as Sem4SEC2, ISNULL(cd5.DSE1,'') as Sem5DSE1, 
+ISNULL(cd5.DSE2,'') as Sem5DSE2, ISNULL(cd6.DSE3,'') as Sem6DSE3, ISNULL(cd6.DSE4,'')  as Sem6DSE4,
+
+(dobDD+ '-' + dobMM +'-' + dobYY) as DOB, enrolmentphotoPath as photoPath, enrolmentsignaturePath as signaturePath, 
+enrolmentdate AS DateOfEnrolment, dateofissue AS DateOfIssue, isnull(dateofissuerectified,'') as dateofissuerectified
+
+ FROM studentmaster sm
+LEFT JOIN subjectmaster sub on sub.subjectid=sm.subcode
+LEFT JOIN SubsidiarySubjectPaperMaster sub1 on sub1.SubsidiarySubjectNameinStudentmater=sm.subsidiarysubject
+
+LEFT JOIN mappingtable mt ON mt.centreid=sm.centrecode and mt.subjectid=sm.subcode 
+LEFT JOIN districtmaster dm ON dm.districtid=mt.districtid 
+LEFT JOIN courseDetail cd1 ON cd1.applicationNo=sm.applicationno and  cd1.semester=1
+LEFT JOIN courseDetail cd2 ON cd2.applicationNo=sm.applicationno and  cd2.semester=2
+LEFT JOIN courseDetail cd3 ON cd3.applicationNo=sm.applicationno and  cd3.semester=3
+LEFT JOIN courseDetail cd4 ON cd4.applicationNo=sm.applicationno and  cd4.semester=4
+LEFT JOIN courseDetail cd5 ON cd5.applicationNo=sm.applicationno and  cd5.semester=5
+LEFT JOIN courseDetail cd6 ON cd6.applicationNo=sm.applicationno and  cd6.semester=6 
+
+
+
+ WHERE regno is not NULL and sm.centrecode='A-02' AND subcode<>'EPA' Order By regno;
+ --WHERE regno is not NULL and  sm.subcode='NEC' Order By regno;
+ --WHERE regno IN (252002110001) Order By regno  ;
+
