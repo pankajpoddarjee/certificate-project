@@ -9,8 +9,8 @@
   },
   "mssql": {
     "host": "office-3",
-    "database": "NSOU_2023",
-    "username": "Pankaj",
-    "password": "Pankaj"
+    "database": "",
+    "username": "",
+    "password": ""
   }
 }
